@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="obj\**" />
+    <EmbeddedResource Remove="obj\**" />
+    <None Remove="obj\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Features\Admin\Reporting\Queries\GetActivityReportQuery.cs" />
+    <Compile Remove="Features\Transaction\BillPayment\Commands\UpdateBillPaymentCommand.cs" />
+    <Compile Remove="Models\Transaction\AccountEffectModel.cs" />
+    <Compile Remove="Models\Transaction\BillPaymentModel.cs" />
+    <Compile Remove="Models\Transaction\BillPayment\UpdateBillPaymentModel.cs" />
+    <Compile Remove="Models\Transaction\BranchCostBudgetModel.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Templates\ACPLLogo.png" />
+    <None Remove="Templates\Dispatch-Request.png" />
+    <None Remove="Templates\DispatchRejectEmailTemplate.html" />
+    <None Remove="Templates\DispatchRequestSendEmailTemplate.html" />
+    <None Remove="Templates\DispatchSaveEmailTemplate.html" />
+    <None Remove="Templates\IdCardEmailTemplate.html" />
+    <None Remove="Templates\Requisition-Accept.png" />
+    <None Remove="Templates\RequisitionAcceptEmailTemplate.html" />
+    <None Remove="Templates\RequisitionApproveEmailTemplate.html" />
+    <None Remove="Templates\RequisitionRejectEmailTemplate.html" />
+    <None Remove="Templates\VisitingCardEmailTemplate.html" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Templates\ACPLLogo.png" />
+    <EmbeddedResource Include="Templates\Dispatch-Request.png" />
+    <EmbeddedResource Include="Templates\DispatchRejectEmailTemplate.html" />
+    <EmbeddedResource Include="Templates\DispatchRequestSendEmailTemplate.html" />
+    <EmbeddedResource Include="Templates\DispatchSaveEmailTemplate.html" />
+    <EmbeddedResource Include="Templates\IdCardEmailTemplate.html" />
+    <EmbeddedResource Include="Templates\Requisition-Accept.png" />
+    <EmbeddedResource Include="Templates\RequisitionAcceptEmailTemplate.html" />
+    <EmbeddedResource Include="Templates\RequisitionApproveEmailTemplate.html" />
+    <EmbeddedResource Include="Templates\RequisitionRejectEmailTemplate.html" />
+    <EmbeddedResource Include="Templates\VisitingCardEmailTemplate.html" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Features\Admin\MaterialRepairScrap\" />
+    <Folder Include="Features\Admin\PageInsert\" />
+    <Folder Include="Features\Admin\UserApproval\" />
+    <Folder Include="Features\Transaction\AccountEffect\Queries\" />
+    <Folder Include="Hubs\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="12.0.1" />
+    <PackageReference Include="Dapper" Version="2.1.15" />
+    <PackageReference Include="EPPlus" Version="7.0.0" />
+    <PackageReference Include="Handlebars.Net" Version="2.1.4" />
+    <PackageReference Include="Handlebars.Net.Helpers" Version="2.4.1" />
+    <PackageReference Include="itext7.pdfhtml" Version="3.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Admin.Core.Infrastructure\Admin.Core.Infrastructure.csproj" />
+    <ProjectReference Include="..\Admin.Core.Integration\Admin.Core.Integration.csproj" />
+  </ItemGroup>
+
+</Project>

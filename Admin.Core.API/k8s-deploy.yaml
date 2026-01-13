@@ -1,0 +1,203 @@
+# =====================================================================
+# DEPLOYMENT: Admin Core API
+# =====================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-core-api
+  labels:
+    app: admin-core-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: admin-core-api
+  template:
+    metadata:
+      labels:
+        app: admin-core-api
+    spec:
+      containers:
+        - name: admin-core-api
+          image: gauravd4728/admin-api:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Production"
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080"
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 15
+
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 30
+
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+
+---
+# =====================================================================
+# SERVICE: Admin Core API  (FIXED → exposes port 8080)
+# =====================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-core-api-service
+  labels:
+    app: admin-core-api
+spec:
+  selector:
+    app: admin-core-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+
+---
+# =====================================================================
+# HPA: Admin Core API
+# =====================================================================
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: admin-core-api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: admin-core-api
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+
+---
+# =====================================================================
+# DEPLOYMENT: Admin UI (Angular)
+# =====================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-ui
+  labels:
+    app: admin-ui
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: admin-ui
+  template:
+    metadata:
+      labels:
+        app: admin-ui
+    spec:
+      containers:
+        - name: admin-ui
+          image: gauravd4728/admin-ui:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+
+          env:
+            - name: API_BASE_URL
+              value: "http://myadmin.localhost/api/"
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 20
+            periodSeconds: 30
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+# =====================================================================
+# SERVICE: Admin UI
+# =====================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-ui-service
+  labels:
+    app: admin-ui
+spec:
+  selector:
+    app: admin-ui
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+
+---
+# =====================================================================
+# INGRESS: /api → API & /ui → UI (Working setup)
+# =====================================================================
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: admin-ingress
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: myadmin.localhost
+      http:
+        paths:
+
+          # ============ API ============
+          - path: /api(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: admin-core-api-service
+                port:
+                  number: 8080
+
+          # ============ UI ============
+          - path: /ui(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: admin-ui-service
+                port:
+                  number: 80

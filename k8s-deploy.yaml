@@ -1,0 +1,159 @@
+# ===========================================
+# Deployment: Admin Core API
+# ===========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-core-api
+  labels:
+    app: admin-core-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: admin-core-api
+  template:
+    metadata:
+      labels:
+        app: admin-core-api
+    spec:
+      containers:
+        - name: admin-core-api
+          image: admin-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Production"
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 30
+      restartPolicy: Always
+---
+# ===========================================
+# Service: Expose Admin Core API
+# ===========================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-core-api-service
+  labels:
+    app: admin-core-api
+spec:
+  selector:
+    app: admin-core-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: ClusterIP
+---
+# ===========================================
+# Horizontal Pod Autoscaler (HPA)
+# ===========================================
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: admin-core-api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: admin-core-api
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+---
+# ===========================================
+# Deployment: Admin UI (Angular)
+# ===========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-ui
+  labels:
+    app: admin-ui
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: admin-ui
+  template:
+    metadata:
+      labels:
+        app: admin-ui
+    spec:
+      containers:
+        - name: admin-ui
+          image: angular-ui:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          env:
+            - name: API_BASE_URL
+              value: "http://admin-core-api-service:80"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 20
+            periodSeconds: 30
+      restartPolicy: Always
+---
+# ===========================================
+# Service: Expose Admin UI
+# ===========================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-ui-service
+  labels:
+    app: admin-ui
+spec:
+  selector:
+    app: admin-ui
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 80
+  type: NodePort

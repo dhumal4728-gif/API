@@ -1,0 +1,156 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|d:\\admin\\api\\admin.api\\admin.core.api\\admin.core.api\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|solutionrelative:admin.core.api\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|d:\\admin\\api\\admin.api\\admin.core.api\\admin.core.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|solutionrelative:admin.core.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|d:\\admin\\api\\admin.api\\admin.core.api\\admin.core.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|solutionrelative:admin.core.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|d:\\admin\\api\\admin.api\\admin.core.api\\admin.core.api\\appsettings.preprod.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|solutionrelative:admin.core.api\\appsettings.preprod.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|d:\\admin\\api\\admin.api\\admin.core.api\\admin.core.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|solutionrelative:admin.core.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|d:\\admin\\api\\admin.api\\admin.core.api\\admin.core.api\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|solutionrelative:admin.core.api\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|d:\\admin\\api\\admin.api\\admin.core.api\\admin.core.api\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|solutionrelative:admin.core.api\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|d:\\admin\\api\\admin.api\\admin.core.api\\admin.core.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{447BC32F-97F8-43C8-9E81-8E59001E3305}|Admin.Core.API\\Admin.Core.API.csproj|solutionrelative:admin.core.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Dockerfile",
+              "DocumentMoniker": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\Dockerfile",
+              "RelativeDocumentMoniker": "Admin.Core.API\\Dockerfile",
+              "ToolTip": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\Dockerfile",
+              "RelativeToolTip": "Admin.Core.API\\Dockerfile",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-10T12:22:11.888Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "web.config",
+              "DocumentMoniker": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\web.config",
+              "RelativeDocumentMoniker": "Admin.Core.API\\web.config",
+              "ToolTip": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\web.config",
+              "RelativeToolTip": "Admin.Core.API\\web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-11-05T13:01:21.365Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Startup.cs",
+              "DocumentMoniker": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\Startup.cs",
+              "RelativeDocumentMoniker": "Admin.Core.API\\Startup.cs",
+              "ToolTip": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\Startup.cs",
+              "RelativeToolTip": "Admin.Core.API\\Startup.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAgwFEAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T12:56:11.437Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\Program.cs",
+              "RelativeDocumentMoniker": "Admin.Core.API\\Program.cs",
+              "ToolTip": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\Program.cs",
+              "RelativeToolTip": "Admin.Core.API\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T12:55:56.428Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\appsettings.json",
+              "RelativeDocumentMoniker": "Admin.Core.API\\appsettings.json",
+              "ToolTip": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\appsettings.json",
+              "RelativeToolTip": "Admin.Core.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-05T12:29:09.457Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.preprod.json",
+              "DocumentMoniker": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\appsettings.preprod.json",
+              "RelativeDocumentMoniker": "Admin.Core.API\\appsettings.preprod.json",
+              "ToolTip": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\appsettings.preprod.json",
+              "RelativeToolTip": "Admin.Core.API\\appsettings.preprod.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-05T13:04:30.659Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Admin.Core.API\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Admin.Core.API\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAAAkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-10T09:41:52.783Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.development.json",
+              "DocumentMoniker": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\appsettings.development.json",
+              "RelativeDocumentMoniker": "Admin.Core.API\\appsettings.development.json",
+              "ToolTip": "D:\\Admin\\api\\admin.api\\Admin.Core.API\\Admin.Core.API\\appsettings.development.json",
+              "RelativeToolTip": "Admin.Core.API\\appsettings.development.json",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAoAAABzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-05T13:01:36.3Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
